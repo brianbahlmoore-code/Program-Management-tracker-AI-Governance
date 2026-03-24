@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-Enabled IT Governance Automation Program — Tracker</title>
+  <meta name="description"
+    content="Interactive Program Management Tracker for the AI-Enabled IT Governance Automation Program — 6-month initiative tracker with Gantt, Kanban, Risk Register, Dashboards, and WBS.">
+  <link rel="stylesheet" href="tracker.css">
+</head>
+
+<body>
+
+  <div class="app-shell">
+
+    <!-- ══ TOPBAR ═══════════════════════════════════════ -->
+    <header class="topbar">
+      <div class="topbar-logo">
+        <div class="logo-icon">🤖</div>
+        <span>IT Governance AI</span>
+      </div>
+      <div class="topbar-breadcrumb">
+        / <span>Programs</span> / <span>AI-Enabled IT Governance Automation Program</span>
+      </div>
+      <div class="topbar-actions">
+        <input class="search-bar" id="search-input" type="text" placeholder="🔍 Search tasks, risks... (Enter)">
+        <span class="topbar-badge">4 Risks</span>
+        <span style="font-size:12px;color:var(--text-muted)">Steering Review: Mar 14</span>
+        <div class="topbar-avatar" title="Brian A.">BA</div>
+      </div>
+    </header>
+
+    <!-- ══ SIDEBAR ══════════════════════════════════════ -->
+    <nav class="sidebar">
+      <div class="nav-section-label">Program Views</div>
+      <button class="nav-item active" id="nav-dashboard" onclick="navigate('dashboard')">
+        <span class="nav-icon">📊</span> Dashboard
+      </button>
+      <button class="nav-item" id="nav-gantt" onclick="navigate('gantt')">
+        <span class="nav-icon">📅</span> Gantt / Timeline
+      </button>
+      <button class="nav-item" id="nav-board" onclick="navigate('board')">
+        <span class="nav-icon">🗂️</span> Board (Kanban)
+        <span class="nav-badge">52</span>
+      </button>
+      <button class="nav-item" id="nav-wbs" onclick="navigate('wbs')">
+        <span class="nav-icon">🌲</span> WBS Hierarchy
+      </button>
+      <button class="nav-item" id="nav-risks" onclick="navigate('risks')">
+        <span class="nav-icon">⚠️</span> Risk Register
+        <span class="nav-badge" style="background:rgba(239,68,68,0.2);color:var(--rag-red)">4</span>
+      </button>
+      <button class="nav-item" id="nav-automation" onclick="navigate('automation')">
+        <span class="nav-icon">⚙️</span> Automation Layer
+      </button>
+
+      <div class="nav-divider"></div>
+      <div class="nav-section-label">Workstreams</div>
+      <button class="nav-item"
+        onclick="navigate('board');document.getElementById('board-ws-filter').value='0';filterBoard()">
+        <span class="nav-icon">🏛️</span> Program Governance
+        <span class="nav-badge" style="color:var(--accent-amber)">●</span>
+      </button>
+      <button class="nav-item"
+        onclick="navigate('board');document.getElementById('board-ws-filter').value='1';filterBoard()">
+        <span class="nav-icon">🧠</span> WS1: Status Intel
+        <span class="nav-badge" style="color:var(--accent-amber)">●</span>
+      </button>
+      <button class="nav-item"
+        onclick="navigate('board');document.getElementById('board-ws-filter').value='2';filterBoard()">
+        <span class="nav-icon">✅</span> WS2: Compliance
+        <span class="nav-badge" style="color:var(--accent-amber)">●</span>
+      </button>
+      <button class="nav-item"
+        onclick="navigate('board');document.getElementById('board-ws-filter').value='3';filterBoard()">
+        <span class="nav-icon">📄</span> WS3: Vendor SLA
+        <span class="nav-badge" style="color:var(--accent-red)">●</span>
+      </button>
+
+      <div class="nav-divider"></div>
+      <div class="nav-section-label">Info</div>
+      <div style="padding:8px 16px;font-size:11px;color:var(--text-muted)">
+        <div>Phase: <b style="color:var(--accent-amber)">Build</b></div>
+        <div>Start: Jan 2025</div>
+        <div>Target: Jul 2025</div>
+        <div>Budget: $485K</div>
+        <div style="margin-top:6px">PM: <b style="color:var(--text-secondary)">Brian A.</b></div>
+        <div>Sponsor: <b style="color:var(--text-secondary)">CIO / CISO</b></div>
+      </div>
+    </nav>
+
+    <!-- ══ MAIN CONTENT ══════════════════════════════════ -->
+    <main class="main-content">
+
+      <!-- ── DASHBOARD ───────────────────────────────────── -->
+      <div class="view active" id="view-dashboard">
+        <div class="page-header">
+          <div>
+            <div class="page-title">🤖 AI-Enabled IT Governance Automation Program</div>
+            <div class="page-subtitle">Program ID: AIGOV-2025 &nbsp;·&nbsp; Jan 2025 – Jul 2025 &nbsp;·&nbsp; 6 Months
+              &nbsp;·&nbsp; 3 Workstreams</div>
+          </div>
+          <div class="page-actions">
+            <span class="rag rag-amber">🟡 AMBER — BUILD PHASE</span>
+            <button class="btn btn-primary" onclick="window.print()">📤 Export</button>
+          </div>
+        </div>
+
+        <!-- Ticker -->
+        <div class="ticker-wrap" id="ticker-zone"></div>
+
+        <!-- Exec Stats -->
+        <div class="stats-grid">
+          <div class="stat-card blue">
+            <div class="stat-icon">🎯</div>
+            <div class="stat-label">Program Completion</div>
+            <div class="stat-value blue" id="kpi-completion">—</div>
+            <div class="stat-delta up">↑ +8% this sprint</div>
+          </div>
+          <div class="stat-card amber">
+            <div class="stat-icon">💰</div>
+            <div class="stat-label">Budget Variance</div>
+            <div class="stat-value amber" id="kpi-budget-var">—</div>
+            <div class="stat-delta down">↓ Forecast exceeds baseline</div>
+          </div>
+          <div class="stat-card red">
+            <div class="stat-icon">⚠️</div>
+            <div class="stat-label">Open Risks (RED)</div>
+            <div class="stat-value red" id="kpi-open-risks">—</div>
+            <div class="stat-delta">4 critical, 5 amber</div>
+          </div>
+          <div class="stat-card violet">
+            <div class="stat-icon">🤖</div>
+            <div class="stat-label">AI Model Accuracy</div>
+            <div class="stat-value violet" id="kpi-ai-accuracy">—</div>
+            <div class="stat-delta up">↑ Target: 85%</div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-icon">✅</div>
+            <div class="stat-label">Compliance Readiness</div>
+            <div class="stat-value green" id="kpi-compliance-ready">—</div>
+            <div class="stat-delta up">↑ Target: 90%</div>
+          </div>
+          <div class="stat-card cyan">
+            <div class="stat-icon">📄</div>
+            <div class="stat-label">Contracts Analyzed</div>
+            <div class="stat-value cyan" id="kpi-vendors-done">—</div>
+            <div class="stat-delta">of 150 target</div>
+          </div>
+        </div>
+
+        <!-- Workstream Health + Budget -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">Workstream Progress & RAG Status</div>
+            <div id="ws-progress"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Budget Tracking</div>
+            <div id="budget-details"></div>
+          </div>
+        </div>
+
+        <!-- Top Risks + KPI Table -->
+        <div class="grid-2 section-gap">
+          <div class="card">
+            <div class="card-title">🔴 Top Critical Risks</div>
+            <div id="top-risks"></div>
+            <button class="btn btn-secondary btn-sm" style="margin-top:12px" onclick="navigate('risks')">View Full Risk
+              Register →</button>
+          </div>
+          <div class="card">
+            <div class="card-title">Program KPIs</div>
+            <div style="overflow-x:auto">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>KPI</th>
+                    <th>Current</th>
+                    <th>Target</th>
+                    <th>Scope</th>
+                    <th>Progress</th>
+                    <th>Trend</th>
+                  </tr>
+                </thead>
+                <tbody id="kpi-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Milestone Timeline Strip -->
+        <div class="section-gap">
+          <div class="section-title">📅 6-Month Timeline</div>
+          <div id="timeline-strip"
+            style="display:flex;gap:0;background:var(--bg-elevated);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:12px">
+          </div>
+          <div style="overflow-x:auto">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Milestone</th>
+                  <th>Target Month</th>
+                  <th>Workstream</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="milestone-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Decision Log -->
+        <div class="section-gap">
+          <div class="section-title">📝 Decision Log</div>
+          <div class="card">
+            <div id="decision-log"></div>
+          </div>
+        </div>
+
+        <!-- Governance Stage Legend -->
+        <div class="section-gap">
+          <div class="section-title">🏛️ Workflow States & Governance Gates</div>
+          <div id="workflow-states-strip" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px"></div>
+          <div class="grid-3">
+            <div class="card" style="border-color:rgba(236,72,153,0.3)">
+              <div class="card-title" style="color:var(--accent-pink)">🚦 Governance Gate</div>
+              <div style="font-size:12px;color:var(--text-secondary);line-height:1.7">
+                <b style="color:var(--text-primary)">Triggered when:</b><br>
+                • Task moves to "Governance Approval"<br>
+                • AI confidence score &lt; 70%<br>
+                • Priority = Critical + SLA impact<br>
+                • Budget variance &gt; 10%<br>
+                <b style="color:var(--accent-pink);margin-top:8px;display:block">→ Requires Steering sign-off</b>
+              </div>
+            </div>
+            <div class="card" style="border-color:rgba(239,68,68,0.3)">
+              <div class="card-title" style="color:var(--rag-red)">⚡ Escalation Triggers</div>
+              <div style="font-size:12px;color:var(--text-secondary);line-height:1.7">
+                • RAG → RED for 3+ days<br>
+                • Risk score ≥ 15 (Critical)<br>
+                • SLA breach detected<br>
+                • Task blocked &gt; 5 days<br>
+                • AI accuracy &lt; 65%<br>
+                <b style="color:var(--rag-red);margin-top:8px;display:block">→ Auto-alert via Teams / Email</b>
+              </div>
+            </div>
+            <div class="card" style="border-color:rgba(16,185,129,0.3)">
+              <div class="card-title" style="color:var(--rag-green)">🤖 Automation Triggers</div>
+              <div style="font-size:12px;color:var(--text-secondary);line-height:1.7">
+                • SLA breach → auto-task created<br>
+                • Compliance gap → remediation task<br>
+                • High-risk contract clause → flag<br>
+                • n8n pipeline failure → retry + alert<br>
+                • Weekly risk digest → auto-send<br>
+                <b style="color:var(--rag-green);margin-top:8px;display:block">→ Powered by n8n + OpenAI</b>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /dashboard -->
+
+      <!-- ── GANTT VIEW ───────────────────────────────────── -->
+      <div class="view" id="view-gantt">
+        <div class="page-header">
+          <div>
+            <div class="page-title">📅 Gantt / Timeline View</div>
+            <div class="page-subtitle">6-month roadmap · Critical path · Dependencies · Stage-gate reviews</div>
+          </div>
+          <div class="page-actions">
+            <span class="chip">Jan–Jun 2025</span>
+            <span class="chip" style="color:var(--accent-amber)">◆ Milestone</span>
+            <span class="chip" style="background:rgba(239,68,68,0.1);color:var(--rag-red)">│ Today (Mar W1)</span>
+          </div>
+        </div>
+
+        <!-- Legend -->
+        <div style="display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap">
+          <span style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted)"><span
+              style="width:24px;height:8px;background:#f59e0b;border-radius:4px;display:inline-block"></span>Program
+            Governance</span>
+          <span style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted)"><span
+              style="width:24px;height:8px;background:#3b82f6;border-radius:4px;display:inline-block"></span>WS1: PSI
+            (Risk Intel)</span>
+          <span style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted)"><span
+              style="width:24px;height:8px;background:#8b5cf6;border-radius:4px;display:inline-block"></span>WS2:
+            Compliance</span>
+          <span style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted)"><span
+              style="width:24px;height:8px;background:#10b981;border-radius:4px;display:inline-block"></span>WS3: Vendor
+            SLA</span>
+        </div>
+
+        <div id="gantt-content" class="card" style="padding:0;overflow:hidden"></div>
+
+        <!-- Critical Path -->
+        <div class="section-gap">
+          <div class="section-title">🔴 Critical Path</div>
+          <div class="card">
+            <div id="critical-path-nodes"
+              style="display:flex;align-items:center;gap:10px;overflow-x:auto;padding:8px 0;flex-wrap:wrap">
+            </div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:12px">⚠️ Any delay on these items directly
+              extends the program end date. WS1 deployment is the program's critical dependency.</div>
+          </div>
+        </div>
+      </div><!-- /gantt -->
+
+      <!-- ── KANBAN BOARD ─────────────────────────────────── -->
+      <div class="view" id="view-board">
+        <div class="page-header">
+          <div>
+            <div class="page-title">🗂️ Board View — Workflow States</div>
+            <div class="page-subtitle">Jira-style Kanban across all 10 workflow stages</div>
+          </div>
+          <div class="page-actions">
+            <span class="filter-label">Workstream:</span>
+            <select class="filter-select" id="board-ws-filter" onchange="filterBoard()">
+              <option value="all">All Workstreams</option>
+              <option value="0">Program Governance</option>
+              <option value="1">WS1: Project Status Intelligence</option>
+              <option value="2">WS2: Compliance Auto-Scoring</option>
+              <option value="3">WS3: Vendor Contract SLA</option>
+            </select>
+          </div>
+        </div>
+        <div class="kanban-board" id="kanban-board"></div>
+      </div><!-- /board -->
+
+      <!-- ── WBS HIERARCHY ───────────────────────────────── -->
+      <div class="view" id="view-wbs">
+        <div class="page-header">
+          <div>
+            <div class="page-title">🌲 WBS Hierarchy</div>
+            <div class="page-subtitle">ClickUp-style 5-level breakdown · Click to expand/collapse</div>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-secondary btn-sm"
+              onclick="document.querySelectorAll('.wbs-children').forEach(el=>{el.classList.add('open')});document.querySelectorAll('.wbs-toggle').forEach(el=>el.classList.add('open'))">Expand
+              All</button>
+            <button class="btn btn-secondary btn-sm"
+              onclick="document.querySelectorAll('.wbs-children').forEach(el=>{el.classList.remove('open')});document.querySelectorAll('.wbs-toggle').forEach(el=>el.classList.remove('open'))">Collapse
+              All</button>
+          </div>
+        </div>
+
+        <!-- Custom Fields Legend -->
+        <div class="card" style="margin-bottom:20px">
+          <div class="card-title">Custom Fields Guide</div>
+          <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--text-secondary)">
+            <span><b style="color:var(--text-primary)">Status</b> — Workflow stage</span>
+            <span><b style="color:var(--text-primary)">RAG</b> — Red/Amber/Green health</span>
+            <span><b style="color:var(--text-primary)">Priority</b> — Critical/High/Medium/Low</span>
+            <span><b style="color:var(--text-primary)">Progress%</b> — % complete</span>
+            <span><b style="color:var(--text-primary)">AI Score</b> — OpenAI confidence %</span>
+            <span><b style="color:var(--text-primary)">SLA Impact</b> — SLA breach risk</span>
+            <span><b style="color:var(--text-primary)">Gov Stage</b> — Initiation/Design/Build/Test/Deploy</span>
+          </div>
+        </div>
+
+        <div class="card" style="padding:0">
+          <div id="wbs-tree" style="padding:8px"></div>
+        </div>
+
+        <!-- Custom Fields Reference Table -->
+        <div class="section-gap">
+          <div class="section-title">📋 Custom Fields Reference</div>
+          <div class="card" style="padding:0;overflow:hidden">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Field Name</th>
+                  <th>Type</th>
+                  <th>Values</th>
+                  <th>Governance Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="cell-name">Priority</td>
+                  <td>Enum</td>
+                  <td>Critical / High / Medium / Low</td>
+                  <td>Drives resource allocation and escalation triggers</td>
+                </tr>
+                <tr>
+                  <td class="cell-name">Risk Level (RAG)</td>
+                  <td>Enum</td>
+                  <td>Red / Amber / Green</td>
+                  <td>Executive health visibility; auto-escalates RED items</td>
+                </tr>
+                <tr>
+                  <td class="cell-name">Strategic Alignment</td>
+                  <td>Enum</td>
+                  <td>High / Medium / Low</td>
+                  <td>Prioritizes work tied to regulatory mandates</td>
+                </tr>
+                <tr>
+                  <td class="cell-name">Governance Stage</td>
+                  <td>Enum</td>
+                  <td>Initiation / Design / Build / Test / Deploy / Monitor</td>
+                  <td>Stage-gate control enforcement</td>
+                </tr>
+                <tr>
+                  <td class="cell-name">Budget Baseline ($)</td>
+                  <td>Currency</td>
+                  <td>Numeric</td>
+                  <td>Variance tracking against original approval</td>
+                </tr>
+                <tr>
+                  <td class="cell-name">Forecast Cost ($)</td>
+                  <td>Currency</td>
+                  <td>Numeric</td>
+                  <td>Updated projection for budget re-baselining</td>
+                </tr>
+                <tr>
+                  <td class="cell-name">Variance %</td>
+                  <td>Formula</td>
+                  <td>Auto-calculated</td>
+                  <td>Triggers budget escalation if &gt;10%</td>
+                </tr>
+                <tr>
+                  <td class="cell-name">SLA Impact</td>
+                  <td>Boolean</td>
+                  <td>Yes / No</td>
+                  <td>Flags tasks that risk SLA commitments if delayed</td>
+                </tr>
+                <tr>
+                  <td class="cell-name">Compliance Impact</td>
+                  <td>Boolean</td>
+                  <td>Yes / No</td>
+                  <td>Ensures compliance-critical tasks get approval</td>
+                </tr>
+                <tr>
+                  <td class="cell-name">Automation Complexity</td>
+                  <td>Enum</td>
+                  <td>Low / Medium / High</td>
+                  <td>Capacity planning for development resources</td>
+                </tr>
+                <tr>
+                  <td class="cell-name">AI Confidence Score</td>
+                  <td>Number</td>
+                  <td>0–100%</td>
+                  <td>Auto-populated by OpenAI; &lt;70% triggers human review</td>
+                </tr>
+                <tr>
+                  <td class="cell-name">Owner</td>
+                  <td>Person</td>
+                  <td>Named individual</td>
+                  <td>RACI enforcement and notification routing</td>
+                </tr>
+                <tr>
+                  <td class="cell-name">Department</td>
+                  <td>Enum</td>
+                  <td>PMO / IT / Compliance / Legal / Risk / Security</td>
+                  <td>Cross-functional reporting by entity</td>
+                </tr>
+                <tr>
+                  <td class="cell-name">Approval Required</td>
+                  <td>Boolean</td>
+                  <td>Yes / No</td>
+                  <td>Gates task promotion without sign-off</td>
+                </tr>
+                <tr>
+                  <td class="cell-name">Executive Visibility</td>
+                  <td>Boolean</td>
+                  <td>Yes / No</td>
+                  <td>Surfaces items to executive dashboard automatically</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div><!-- /wbs -->
+
+      <!-- ── RISK REGISTER ───────────────────────────────── -->
+      <div class="view" id="view-risks">
+        <div class="page-header">
+          <div>
+            <div class="page-title">⚠️ Integrated Risk Register</div>
+            <div class="page-subtitle">12 risks tracked · Click row for details</div>
+          </div>
+          <div class="page-actions">
+            <span class="filter-label">WS:</span>
+            <select class="filter-select" id="risk-ws-filter" onchange="filterRisks()">
+              <option value="all">All</option>
+              <option value="0">Program Gov.</option>
+              <option value="1">WS1: PSI</option>
+              <option value="2">WS2: CCA</option>
+              <option value="3">WS3: VCA</option>
+            </select>
+            <span class="filter-label">RAG:</span>
+            <select class="filter-select" id="risk-rag-filter" onchange="filterRisks()">
+              <option value="all">All</option>
+              <option value="red">Red</option>
+              <option value="amber">Amber</option>
+              <option value="green">Green</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:20px">
+          <!-- Heatmap -->
+          <div class="card">
+            <div class="card-title">Risk Heatmap (Likelihood × Impact)</div>
+            <div style="display:flex;gap:16px;align-items:flex-start">
+              <div>
+                <div style="font-size:10px;color:var(--text-muted);margin-bottom:6px;text-align:center">Impact ↑ /
+                  Likelihood →</div>
+                <div class="heat-grid" id="risk-heatmap"></div>
+                <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+                  <span class="chip heat-low" style="border-radius:4px">Low (1–5)</span>
+                  <span class="chip heat-medium" style="border-radius:4px">Med (6–9)</span>
+                  <span class="chip heat-high" style="border-radius:4px">High (10–14)</span>
+                  <span class="chip heat-critical" style="border-radius:4px">Critical (15–25)</span>
+                </div>
+              </div>
+              <div style="flex:1">
+                <div style="font-size:12px;color:var(--text-secondary);line-height:1.8">
+                  <div><b style="color:var(--rag-red)">4 RED risks</b> — Immediate action required</div>
+                  <div><b style="color:var(--rag-amber)">5 AMBER risks</b> — Monitor closely</div>
+                  <div><b style="color:var(--rag-green)">3 GREEN risks</b> — Under control</div>
+                  <div style="margin-top:8px;color:var(--text-muted)">Escalation model: Risk score ≥ 15 → Steering
+                    Committee. Score 8–14 → Program Manager. Score &lt; 8 → Workstream Lead.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Escalation Model -->
+          <div class="card">
+            <div class="card-title">Escalation &amp; Change Management</div>
+            <div style="font-size:12px;color:var(--text-secondary);line-height:1.9">
+              <div style="margin-bottom:10px"><b style="color:var(--text-primary)">Steering Committee Cadence:</b><br>
+                Bi-weekly · Every 2nd Friday · 60 min · CIO, CISO, Risk Lead, PMO</div>
+              <div style="margin-bottom:10px"><b style="color:var(--text-primary)">Change Management Log:</b><br>
+                All scope, budget, or timeline changes require CR submission → PM review → Steering approval if impact
+                &gt; $10K or &gt; 5 days</div>
+              <div style="margin-bottom:10px"><b style="color:var(--text-primary)">Audit Trail:</b><br>
+                All field changes, status transitions, and approvals logged with timestamp and user. Immutable record
+                via n8n webhook to audit database.</div>
+              <div><b style="color:var(--text-primary)">SLA Breach Trigger:</b><br>
+                Auto-task created in WS2 + notification to Compliance Lead + RAG auto-set to RED within 30 min of
+                detection.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:0;overflow:hidden">
+          <div style="overflow-x:auto">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Risk</th>
+                  <th>Category</th>
+                  <th>Workstream</th>
+                  <th>RAG</th>
+                  <th>Likelihood</th>
+                  <th>Impact</th>
+                  <th>Score</th>
+                  <th>Owner</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="risk-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div><!-- /risks -->
+
+      <!-- ── AUTOMATION LAYER ─────────────────────────────── -->
+      <div class="view" id="view-automation">
+        <div class="page-header">
+          <div>
+            <div class="page-title">⚙️ Automation Integration Layer</div>
+            <div class="page-subtitle">n8n workflows · OpenAI pipelines · Auto-task creation · SLA monitoring</div>
+          </div>
+          <div class="page-actions">
+            <span class="rag rag-green pulse">LIVE</span>
+          </div>
+        </div>
+
+        <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+          <div class="stat-card blue">
+            <div class="stat-icon">⚙️</div>
+            <div class="stat-label">n8n Workflows Active</div>
+            <div class="stat-value blue">14</div>
+            <div class="stat-delta up">↑ 3 new this sprint</div>
+          </div>
+          <div class="stat-card violet">
+            <div class="stat-icon">🤖</div>
+            <div class="stat-label">OpenAI API Calls / Week</div>
+            <div class="stat-value violet">2,847</div>
+            <div class="stat-delta">Avg latency: 1.2s</div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-icon">✅</div>
+            <div class="stat-label">Auto-Tasks Created</div>
+            <div class="stat-value green">47</div>
+            <div class="stat-delta up">↑ 12 compliance gaps</div>
+          </div>
+          <div class="stat-card amber">
+            <div class="stat-icon">📢</div>
+            <div class="stat-label">Escalation Alerts Sent</div>
+            <div class="stat-value amber">23</div>
+            <div class="stat-delta">18 actioned this week</div>
+          </div>
+        </div>
+
+        <div id="automation-pipelines"></div>
+
+        <div class="section-gap">
+          <div class="section-title">🔗 Integration Rules</div>
+          <div class="grid-3">
+            <div class="card" style="border-color:rgba(59,130,246,0.3)">
+              <div class="card-title" style="color:var(--accent-blue)">SLA Breach → Auto-Task</div>
+              <div style="font-size:12px;color:var(--text-secondary);line-height:1.7">
+                <b>Trigger:</b> SLA monitoring detects breach or &gt;80% threshold<br>
+                <b>Action:</b> n8n creates remediation task in WS2 CCA<br>
+                <b>Fields auto-set:</b> Priority=Critical, RAG=Red, SLA Impact=Yes<br>
+                <b>Notification:</b> Compliance Lead + Program Manager via Teams
+              </div>
+            </div>
+            <div class="card" style="border-color:rgba(139,92,246,0.3)">
+              <div class="card-title" style="color:var(--accent-violet)">Compliance Gap → Remediation</div>
+              <div style="font-size:12px;color:var(--text-secondary);line-height:1.7">
+                <b>Trigger:</b> AI compliance score &lt; 60% for any control<br>
+                <b>Action:</b> Auto-create remediation subtask, assign control owner<br>
+                <b>SLA:</b> 5 business days for response<br>
+                <b>Escalation:</b> If overdue by 2 days → CISO alert
+              </div>
+            </div>
+            <div class="card" style="border-color:rgba(16,185,129,0.3)">
+              <div class="card-title" style="color:var(--accent-green)">High-Risk Clause → Flag</div>
+              <div style="font-size:12px;color:var(--text-secondary);line-height:1.7">
+                <b>Trigger:</b> Vendor contract clause risk score &gt; 70<br>
+                <b>Action:</b> Auto-flag in vendor dashboard; legal notification<br>
+                <b>Fields:</b> RAG=Red, Executive Visibility=Yes<br>
+                <b>Output:</b> Weekly vendor risk summary auto-generated
+              </div>
+            </div>
+            <div class="card" style="border-color:rgba(245,158,11,0.3)">
+              <div class="card-title" style="color:var(--accent-amber)">AI Score → Field Update</div>
+              <div style="font-size:12px;color:var(--text-secondary);line-height:1.7">
+                <b>Trigger:</b> OpenAI returns structured JSON risk/compliance output<br>
+                <b>Action:</b> AI Confidence Score field updated automatically<br>
+                <b>Rule:</b> Score &lt; 70% → human review gate activated<br>
+                <b>Logged:</b> Model version, prompt hash, timestamp in audit log
+              </div>
+            </div>
+            <div class="card" style="border-color:rgba(6,182,212,0.3)">
+              <div class="card-title" style="color:var(--accent-cyan)">Weekly Risk Digest</div>
+              <div style="font-size:12px;color:var(--text-secondary);line-height:1.7">
+                <b>Trigger:</b> Every Friday 4pm (scheduled n8n workflow)<br>
+                <b>Action:</b> Aggregate all RED/AMBER risks → format report<br>
+                <b>Delivery:</b> Email to Steering Committee + Teams channel<br>
+                <b>Includes:</b> RAG trends, new risks, closed risks, top blockers
+              </div>
+            </div>
+            <div class="card" style="border-color:rgba(236,72,153,0.3)">
+              <div class="card-title" style="color:var(--accent-pink)">Prompt Version Control</div>
+              <div style="font-size:12px;color:var(--text-secondary);line-height:1.7">
+                <b>Storage:</b> Git repository with semantic versioning (v1.2.3)<br>
+                <b>Deployment:</b> n8n reads prompt version from config; no code changes<br>
+                <b>Validation:</b> Each new prompt version must pass sampling test ≥80%<br>
+                <b>Audit:</b> Prompt hash logged with every AI call
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /automation -->
+
+    </main><!-- /main-content -->
+  </div><!-- /app-shell -->
+
+  <!-- ── TASK / RISK MODAL ───────────────────────────── -->
+  <div class="modal-overlay" id="task-modal-overlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="cell-mono" id="modal-task-id" style="font-size:12px;margin-bottom:4px"></div>
+          <div class="modal-title" id="modal-task-name"></div>
+        </div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div id="modal-fields"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
